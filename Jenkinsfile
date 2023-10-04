@@ -9,10 +9,10 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', credentialsId: 'bitbucket-auth-new', url: 'git@bitbucket.org:solv-generalisation/Solv-GH-DR-Scripts.git'
+                git branch: 'main', credentialsId: 'bitbucket-auth-new', url: 'git@bitbucket.org:solv-generalisation/solv-gh-ingress-nginx.git'
             }
         }
-        stage('Create ingress') {
+        stage('Create ingress-nginx') {
             steps {
                     sh '''
                         tempCred=$(aws sts assume-role --role-arn $DEPLOY_ARN --role-session-name $EKS_ROLE_SESSION_NAME)
