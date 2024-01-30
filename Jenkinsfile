@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', credentialsId: 'bitbucket-auth', url: 'https://VincentTetteh@bitbucket.org/solv-generalisation/solv-gh-ingress-nginx.git'
+                git branch: 'main', credentialsId: 'bitbucket-auth', url: 'git@bitbucket.org:solv-generalisation/solv-gh-ingress-nginx.git'
             }
         }
         stage('Create ingress-nginx') {
