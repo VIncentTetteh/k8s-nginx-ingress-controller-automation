@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', credentialsId: 'bitbucket-auth-new', url: 'git@bitbucket.org:solv-generalisation/solv-gh-ingress-nginx.git'
+                git branch: 'main', credentialsId: 'bitbucket-auth-new', url: 'https://VincentTetteh@bitbucket.org/solv-generalisation/solv-gh-ingress-nginx.git'
             }
         }
         stage('Create ingress-nginx') {
@@ -22,7 +22,7 @@ pipeline {
                         export AWS_ACCESS_KEY_ID=${access_key}
                         export AWS_SECRET_ACCESS_KEY=${secret_key}
                         export AWS_SESSION_TOKEN=${session}
-                        export AWS_DEFAULT_REGION="us-west-2"
+                        export AWS_DEFAULT_REGION="eu-west-1"
                         aws sts get-caller-identity
                         terraform init
                         terraform fmt
