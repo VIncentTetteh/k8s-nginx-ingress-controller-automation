@@ -449,7 +449,7 @@ controller:
       # -- Enable the external controller service or not. Useful for internal-only deployments.
       enabled: true
     # -- Annotations to be added to the external controller service. See `controller.service.internal.annotations` for annotations to be added to the internal controller service.
-    annotations: {}
+    annotations: 
       service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:571217887676:certificate/e8cbd93b-6ed0-49d1-b46a-60e0753d12ef
       service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
       service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "https"
