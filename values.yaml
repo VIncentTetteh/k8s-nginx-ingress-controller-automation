@@ -447,7 +447,7 @@ controller:
     enabled: true
     external:
       # -- Enable the external controller service or not. Useful for internal-only deployments.
-      enabled: true
+      enabled: false
     # -- Annotations to be added to the external controller service. See `controller.service.internal.annotations` for annotations to be added to the internal controller service.
     annotations:
       service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:571217887676:certificate/e8cbd93b-6ed0-49d1-b46a-60e0753d12ef
@@ -534,10 +534,18 @@ controller:
       udp: {}
     internal:
       # -- Enable the internal controller service or not. Remember to configure `controller.service.internal.annotations` when enabling this.
-      enabled: false
+      enabled: true
       # -- Annotations to be added to the internal controller service. Mandatory for the internal controller service to be created. Varies with the cloud service.
       # Ref: https://kubernetes.io/docs/concepts/services-networking/service/#internal-load-balancer
-      annotations: {}
+      annotations: 
+        service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:571217887676:certificate/e8cbd93b-6ed0-49d1-b46a-60e0753d12ef
+        service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
+        service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "https"
+        service.beta.kubernetes.io/aws-load-balancer-connection-idle-timeout: '3600'
+        service.beta.kubernetes.io/aws-load-balancer-type: nlb
+        service.beta.kubernetes.io/aws-load-balancer-scheme: "internal"
+        external-dns.alpha.kubernetes.io/hostname: dev-ghananlb-api.solvgbsgh.com
+        nginx.ingress.kubernetes.io/rewrite-target: /
       # -- Type of the internal controller service.
       # Defaults to the value of `controller.service.type`.
       # Ref: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
