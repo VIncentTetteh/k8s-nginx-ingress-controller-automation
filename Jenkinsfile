@@ -27,7 +27,7 @@ pipeline {
                         terraform init
                         terraform fmt
                         terraform validate
-                        terraform destory --auto-approve
+                        terraform destroy --auto-approve
                     '''
                 }
         }
