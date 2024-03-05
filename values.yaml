@@ -8,7 +8,7 @@
 # fullnameOverride:
 
 # -- Override the deployment namespace; defaults to .Release.Namespace
-namespaceOverride: "ingress-nginx"
+namespaceOverride: ""
 ## Labels to apply to all resources
 ##
 commonLabels: {}
@@ -447,16 +447,16 @@ controller:
     enabled: true
     external:
       # -- Enable the external controller service or not. Useful for internal-only deployments.
-      enabled: false
+      enabled: true
     # -- Annotations to be added to the external controller service. See `controller.service.internal.annotations` for annotations to be added to the internal controller service.
-    annotations: {}
-      # service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:571217887676:certificate/e8cbd93b-6ed0-49d1-b46a-60e0753d12ef
-      # service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
-      # service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "https"
-      # service.beta.kubernetes.io/aws-load-balancer-connection-idle-timeout: '3600'
-      # service.beta.kubernetes.io/aws-load-balancer-type: nlb
-      # external-dns.alpha.kubernetes.io/hostname: dev-ghananlb-api.solvgbsgh.com
-      # nginx.ingress.kubernetes.io/rewrite-target: /
+    annotations:
+      service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:816025870732:certificate/34f66ba2-5d0f-4929-b0c6-33092c49bc07
+      service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
+      service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "https"
+      service.beta.kubernetes.io/aws-load-balancer-connection-idle-timeout: '3600'
+      service.beta.kubernetes.io/aws-load-balancer-type: nlb
+      external-dns.alpha.kubernetes.io/hostname: ghananlb-api-pp.solvgbsgh-pp.com
+      nginx.ingress.kubernetes.io/rewrite-target: /
     # -- Labels to be added to both controller services.
     labels: {}
     # -- Type of the external controller service.
@@ -534,19 +534,10 @@ controller:
       udp: {}
     internal:
       # -- Enable the internal controller service or not. Remember to configure `controller.service.internal.annotations` when enabling this.
-      enabled: true
+      enabled: false
       # -- Annotations to be added to the internal controller service. Mandatory for the internal controller service to be created. Varies with the cloud service.
       # Ref: https://kubernetes.io/docs/concepts/services-networking/service/#internal-load-balancer
-      annotations: 
-        service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:571217887676:certificate/e8cbd93b-6ed0-49d1-b46a-60e0753d12ef
-        service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
-        service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "https"
-        service.beta.kubernetes.io/aws-load-balancer-connection-idle-timeout: '3600'
-        service.beta.kubernetes.io/aws-load-balancer-internal: "true"
-        service.beta.kubernetes.io/aws-load-balancer-type: nlb
-        external-dns.alpha.kubernetes.io/hostname: dev-ghananlb-api.solvgbsgh.com
-        nginx.ingress.kubernetes.io/rewrite-target: /
-
+      annotations: {}
       # -- Type of the internal controller service.
       # Defaults to the value of `controller.service.type`.
       # Ref: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
@@ -589,21 +580,21 @@ controller:
       # Ref: https://kubernetes.io/docs/concepts/services-networking/dual-stack/#services
       ipFamilies:
         - IPv4
-      ports: 
+      ports: {}
       # -- Port the internal HTTP listener is published with.
       # Defaults to the value of `controller.service.ports.http`.
-        http: 80
+      # http: 80
       # -- Port the internal HTTPS listener is published with.
       # Defaults to the value of `controller.service.ports.https`.
-        https: 443
+      # https: 443
 
-      targetPorts: 
+      targetPorts: {}
       # -- Port of the ingress controller the internal HTTP listener is mapped to.
       # Defaults to the value of `controller.service.targetPorts.http`.
-        http: http
+      # http: http
       # -- Port of the ingress controller the internal HTTPS listener is mapped to.
       # Defaults to the value of `controller.service.targetPorts.https`.
-        https: https
+      # https: https
 
       # -- Declare the app protocol of the internal HTTP and HTTPS listeners or not. Supersedes provider-specific annotations for declaring the backend protocol.
       # Ref: https://kubernetes.io/docs/concepts/services-networking/service/#application-protocol
