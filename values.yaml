@@ -8,7 +8,7 @@
 # fullnameOverride:
 
 # -- Override the deployment namespace; defaults to .Release.Namespace
-namespaceOverride: ""
+namespaceOverride: "ingress-nginx"
 ## Labels to apply to all resources
 ##
 commonLabels: {}
@@ -450,12 +450,12 @@ controller:
       enabled: true
     # -- Annotations to be added to the external controller service. See `controller.service.internal.annotations` for annotations to be added to the internal controller service.
     annotations:
-      service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:816025870732:certificate/34f66ba2-5d0f-4929-b0c6-33092c49bc07
+      service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:eu-west-1:571217887676:certificate/e8cbd93b-6ed0-49d1-b46a-60e0753d12ef
       service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
       service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "https"
       service.beta.kubernetes.io/aws-load-balancer-connection-idle-timeout: '3600'
       service.beta.kubernetes.io/aws-load-balancer-type: nlb
-      external-dns.alpha.kubernetes.io/hostname: ghananlb-api-pp.solvgbsgh-pp.com
+      external-dns.alpha.kubernetes.io/hostname: dev-ghananlb-api.solvgbsgh.com
       nginx.ingress.kubernetes.io/rewrite-target: /
     # -- Labels to be added to both controller services.
     labels: {}
