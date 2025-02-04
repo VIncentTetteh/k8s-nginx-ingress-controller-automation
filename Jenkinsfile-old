@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+    environment{
+        DEPLOY_ARN_KEY = "devghana_DEPLOY_ARN"
+        DEPLOY_ARN = sh(returnStdout: true, script: "echo \$$DEPLOY_ARN_KEY")
+        EKS_ROLE_SESSION_NAME = "eks-role-devghana"
+
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', credentialsId: 'bitbucket-auth', url: 'git@bitbucket.org:solv-generalisation/solv-gh-ingress-nginx.git'
+            }
+        }
+        stage('Create ingress-nginx') {
+            steps {
+                    sh '''
+                        export AWS_DEFAULT_REGION="eu-west-1"
+                        terraform init
+                        terraform fmt
+                        terraform validate
+                        terraform apply --auto-approve
+                    '''
+                }
+        }
+    }
+}
