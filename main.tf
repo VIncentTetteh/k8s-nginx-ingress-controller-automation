@@ -10,7 +10,7 @@ resource "helm_release" "ingress-nginx" {
     chart = "ingress-nginx"
     namespace = "ingress-nginx"
     create_namespace = true
-    version = "4.9.1"
+    version = "4.11.4"
 
     values = [
         "${file("values.yaml")}"
