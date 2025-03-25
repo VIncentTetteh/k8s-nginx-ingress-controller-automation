@@ -12,7 +12,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'git@github.com:scv-solv-gh/ingress-controller.git'
+                git branch: 'dev-private', url: 'git@github.com:scv-solv-gh/ingress-controller.git'
             }
         }
 
