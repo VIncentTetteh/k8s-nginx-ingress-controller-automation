@@ -4,7 +4,7 @@ terraform {
     bucket = "devtfbackendlock"
     dynamodb_table = "devtfbackendlock"
     region = "eu-west-1"    
-    key = "devprivateingress/terraform/tfstate"
+    key = "devprivateingressclass/terraform/tfstate"
     encrypt = true
     
   }
