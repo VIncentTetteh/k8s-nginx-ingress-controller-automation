@@ -21,7 +21,7 @@ pipeline {
                 sh '''
                     terraform --version
                     export AWS_DEFAULT_REGION="eu-west-1"
-                    terraform init
+                    terraform init --reconfigure
                     export AWS_DEFAULT_REGION="eu-west-1"
                 '''
             }
