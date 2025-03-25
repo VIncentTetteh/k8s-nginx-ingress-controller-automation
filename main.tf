@@ -8,7 +8,7 @@ resource "helm_release" "ingress-nginx" {
     name = "dev-internal-ingress-nginx"
     repository = "https://kubernetes.github.io/ingress-nginx"
     chart = "ingress-nginx"
-    namespace = "ingress-nginx"
+    namespace = "ingress-private-nginx"
     create_namespace = true
     version = "4.12.0"
 
