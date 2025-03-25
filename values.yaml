@@ -1,5 +1,7 @@
 controller:
   service:
+    internal:
+      enabled: true
     targetPorts:
       http: http
       https: http
