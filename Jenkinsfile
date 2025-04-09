@@ -6,9 +6,6 @@ pipeline {
         string(name: 'DESTROY', defaultValue: 'no', description: 'Set to "yes" to destroy Terraform changes')
     }
 
-    environment {
-        TF_TOKEN_app_terraform_io = credentials('TF_API_TOKEN') 
-    }
     stages {
         stage('Checkout') {
             steps {
