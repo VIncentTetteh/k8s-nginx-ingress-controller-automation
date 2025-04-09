@@ -5,7 +5,7 @@ provider "helm" {
 }
 
 resource "helm_release" "ingress-nginx" {
-    name = "dev-internal-ingress-nginx"
+    name = "qa-internal-ingress-nginx"
     repository = "https://kubernetes.github.io/ingress-nginx"
     chart = "ingress-nginx"
     namespace = "ingress-private-nginx"

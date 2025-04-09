@@ -1,10 +1,10 @@
 terraform {
   backend "s3" {
     profile = "default"
-    bucket = "devtfbackendlock"
-    dynamodb_table = "devtfbackendlock"
+    bucket = "qadeploymenttfbackend"
+    dynamodb_table = "qadeploymenttfbackend"
     region = "eu-west-1"    
-    key = "devprivateingressclass/terraform/tfstate"
+    key = "qaprivateingressclass/terraform/tfstate"
     encrypt = true
     
   }
