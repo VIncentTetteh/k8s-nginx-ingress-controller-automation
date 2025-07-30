@@ -16,28 +16,3 @@ resource "helm_release" "ingress-nginx" {
         "${file("values.yaml")}"
     ]
 }
-
-resource "helm_release" "ingress-nginx-internal" {
-    name = "dev-ingress-nginx-internal"
-    repository = "https://kubernetes.github.io/ingress-nginx"
-    chart = "ingress-nginx"
-    namespace = "ingress-nginx-internal"
-    create_namespace = true
-    version = "4.11.4"
-
-    values = [
-    yamlencode({
-      controller = {
-        service = {
-          annotations = {
-            "service.beta.kubernetes.io/aws-load-balancer-internal" = "true"
-            "service.beta.kubernetes.io/aws-load-balancer-type"     = "nlb"
-          }
-        }
-        ingressClassResource = {
-          name = "internal"
-        }
-      }
-    })
-  ]
-}
